@@ -71,8 +71,8 @@
     /* ── HERO ── */
     .hero {
       min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 8rem 2rem 5rem;
+      display: flex; align-items: center;
+      padding: 7rem 2rem 4rem;
       position: relative; overflow: hidden;
     }
 
@@ -80,9 +80,17 @@
       content: '';
       position: absolute; inset: 0; pointer-events: none;
       background:
-        radial-gradient(ellipse 65% 55% at 50% 35%, rgba(0,229,160,0.11) 0%, transparent 70%),
-        radial-gradient(ellipse 45% 45% at 75% 75%, rgba(0,170,255,0.07) 0%, transparent 70%);
+        radial-gradient(ellipse 60% 70% at 30% 50%, rgba(0,229,160,0.10) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 80% 30%, rgba(0,170,255,0.07) 0%, transparent 70%);
     }
+
+    .hero-inner {
+      max-width: 1100px; margin: 0 auto; width: 100%;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 4rem; align-items: center;
+    }
+
+    .hero-text { position: relative; z-index: 1; }
 
     .badge {
       display: inline-flex; align-items: center; gap: 0.4rem;
@@ -93,7 +101,7 @@
     }
 
     .hero h1 {
-      font-size: clamp(2.8rem, 7vw, 5.5rem); font-weight: 900; line-height: 1.1;
+      font-size: clamp(2.8rem, 5vw, 5rem); font-weight: 900; line-height: 1.1;
       margin-bottom: 1.4rem; animation: fadeUp 0.5s 0.1s ease both;
     }
 
@@ -103,27 +111,49 @@
     }
 
     .hero-sub {
-      font-size: 1.1rem; color: var(--muted); max-width: 580px;
-      margin: 0 auto 2.5rem; animation: fadeUp 0.5s 0.2s ease both;
+      font-size: 1.05rem; color: var(--muted); max-width: 480px;
+      margin-bottom: 2.5rem; animation: fadeUp 0.5s 0.2s ease both;
     }
 
     .hero-cta {
-      display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+      display: flex; gap: 1rem; flex-wrap: wrap;
       animation: fadeUp 0.5s 0.3s ease both;
     }
 
     .hero-pills {
-      display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center;
-      margin-top: 3.5rem; animation: fadeUp 0.5s 0.4s ease both;
+      display: flex; gap: 0.65rem; flex-wrap: wrap;
+      margin-top: 2.5rem; animation: fadeUp 0.5s 0.4s ease both;
     }
 
     .pill {
       display: inline-flex; align-items: center; gap: 0.4rem;
       background: var(--surface); border: 1px solid var(--border);
-      border-radius: 999px; padding: 0.4rem 1rem; font-size: 0.83rem; color: var(--muted);
+      border-radius: 999px; padding: 0.4rem 1rem; font-size: 0.8rem; color: var(--muted);
     }
 
     .pill strong { color: var(--text); }
+
+    /* Hero image */
+    .hero-image-wrap {
+      position: relative; z-index: 1;
+      animation: fadeUp 0.6s 0.2s ease both;
+    }
+
+    .hero-image-wrap::before {
+      content: '';
+      position: absolute; inset: -12px;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(0,229,160,0.2), rgba(0,170,255,0.1));
+      z-index: -1;
+    }
+
+    .hero-image-wrap img {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+      object-position: center top;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      display: block;
+    }
 
     /* ── SECTIONS ── */
     section { padding: 6rem 2rem; }
@@ -329,6 +359,12 @@
     @media (max-width: 768px) {
       .nav-links { display: none; }
       nav { padding: 1rem 1.25rem; }
+      .hero { padding: 6rem 1.5rem 3rem; }
+      .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .hero-image-wrap { order: -1; max-width: 320px; margin: 0 auto; }
+      .hero-text { text-align: center; }
+      .hero-cta { justify-content: center; }
+      .hero-pills { justify-content: center; }
       .what-grid, .about-grid, .course-layout, .register-wrap { grid-template-columns: 1fr; gap: 2.5rem; }
       .form-row { grid-template-columns: 1fr; }
     }
@@ -350,21 +386,28 @@
 
 <!-- ── HERO ── -->
 <section class="hero">
-  <span class="badge">🤸 קורס קליסטניקס פרונטאלי</span>
-  <h1>הכוח שלך<br><span class="g">בתוכך כבר</span></h1>
-  <p class="hero-sub">
-    קליסטניקס היא אמנות השליטה בגוף שלך — בלי משקולות, בלי מכונות, בלי תירוצים.
-    קורס מתחילים פרונטאלי עם משה, 8 מפגשים שיבנו אותך מהבסיס.
-  </p>
-  <div class="hero-cta">
-    <a href="#register" class="btn btn-primary">הרשמה לקורס →</a>
-    <a href="#what" class="btn btn-outline">מה זה קליסטניקס?</a>
-  </div>
-  <div class="hero-pills">
-    <span class="pill">📍 <strong>מפגשים פרונטאליים</strong></span>
-    <span class="pill">📅 <strong>8 מפגשים</strong> · פעמיים בשבוע</span>
-    <span class="pill">🎯 <strong>מתאים למתחילים לחלוטין</strong></span>
-    <span class="pill">💪 <strong>ללא ציוד</strong></span>
+  <div class="hero-inner">
+    <div class="hero-text">
+      <span class="badge">🤸 קורס קליסטניקס פרונטאלי</span>
+      <h1>הכוח שלך<br><span class="g">בתוכך כבר</span></h1>
+      <p class="hero-sub">
+        קליסטניקס היא אמנות השליטה בגוף שלך — בלי משקולות, בלי מכונות, בלי תירוצים.
+        קורס מתחילים פרונטאלי עם משה, 8 מפגשים שיבנו אותך מהבסיס.
+      </p>
+      <div class="hero-cta">
+        <a href="#register" class="btn btn-primary">הרשמה לקורס →</a>
+        <a href="#what" class="btn btn-outline">מה זה קליסטניקס?</a>
+      </div>
+      <div class="hero-pills">
+        <span class="pill">📍 <strong>פרונטאלי</strong></span>
+        <span class="pill">📅 <strong>8 מפגשים</strong></span>
+        <span class="pill">🎯 <strong>מתחילים</strong></span>
+        <span class="pill">💪 <strong>ללא ציוד</strong></span>
+      </div>
+    </div>
+    <div class="hero-image-wrap">
+      <img src="moshe.jpeg" alt="משה — מדריך קליסטניקס" />
+    </div>
   </div>
 </section>
 
